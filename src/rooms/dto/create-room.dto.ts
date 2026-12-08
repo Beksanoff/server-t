@@ -5,4 +5,6 @@ export class RoomCreateDto {
 export class RoomСomparison {
   readonly RoomNumber: number;
   readonly RoomCard: string;
+  readonly roomNumber?: number;
+  readonly roomCard?: string;
 }
