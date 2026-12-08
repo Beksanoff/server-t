@@ -15,13 +15,10 @@ describe('AppController (e2e)', () => {
     await app.init();
   });
 
-  afterEach(async () => {
-    await app.close();
-  });
-
-  it('/rooms/total (GET)', () => {
+  it('/ (GET)', () => {
     return request(app.getHttpServer())
-      .get('/rooms/total')
-      .expect(200);
+      .get('/')
+      .expect(200)
+      .expect('Hello World!');
   });
 });

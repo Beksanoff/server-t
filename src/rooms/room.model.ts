@@ -2,7 +2,6 @@ import { Column, Model, Table, DataType } from 'sequelize-typescript';
 
 interface RoomCreatinAttr {
   keyWithAccess: string[];
-  authorizedСards: string[];
 }
 
 @Table({ tableName: 'rooms' })

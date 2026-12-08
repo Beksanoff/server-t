@@ -5,7 +5,7 @@ import {
   DataType,
   ForeignKey,
 } from 'sequelize-typescript';
-import { Room } from '../rooms/room.model';
+import { Room } from 'src/rooms/room.model';
 
 interface HistoryCreatinAttr {
   dateOfAuthorization: string;

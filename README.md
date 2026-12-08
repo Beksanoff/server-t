@@ -29,24 +29,20 @@
 ## Installation
 
 ```bash
-npm install
-copy .env.example .env
+$ npm install
 ```
-
-Configure PostgreSQL credentials in `.env`. Set `DB_SYNC=true` only for
-local development. Production deployments should use database migrations.
 
 ## Running the app
 
 ```bash
 # development
-npm run start
+$ npm run start
 
 # watch mode
-npm run start:dev
+$ npm run start:dev
 
 # production mode
-npm run start:prod
+$ npm run start:prod
 ```
 
 ## Test

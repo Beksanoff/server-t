@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { HistoryService } from './history.service';
 import { HistoryController } from './history.controller';
 import { SequelizeModule } from '@nestjs/sequelize';
-import { Room } from '../rooms/room.model';
+import { Room } from 'src/rooms/room.model';
 import { History } from './history.model';
 
 @Module({
