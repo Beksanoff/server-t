@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { SequelizeModule } from '@nestjs/sequelize';
-import { Card } from 'src/cards/card.model';
-import { History } from 'src/history/history.model';
+import { Card } from '../cards/card.model';
+import { History } from '../history/history.model';
 import { Room } from './room.model';
 import { RoomsController } from './rooms.controller';
 import { RoomsService } from './rooms.service';

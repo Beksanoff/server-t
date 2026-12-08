@@ -2,8 +2,8 @@ import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/sequelize';
 import { RoomCreateDto, RoomСomparison } from './dto/create-room.dto';
 import { Room } from './room.model';
-import { History } from 'src/history/history.model';
-import { Card } from 'src/cards/card.model';
+import { History } from '../history/history.model';
+import { Card } from '../cards/card.model';
 
 @Injectable()
 export class RoomsService {
