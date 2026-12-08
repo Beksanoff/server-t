@@ -1,14 +1,19 @@
-import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
+import { Test } from '@nestjs/testing';
 import * as request from 'supertest';
-import { AppModule } from './../src/app.module';
+import { RoomsController } from '../src/rooms/rooms.controller';
+import { RoomsService } from '../src/rooms/rooms.service';
 
-describe('AppController (e2e)', () => {
+describe('RoomsController (e2e)', () => {
   let app: INestApplication;
+  const roomsService = {
+    getInfo: jest.fn().mockResolvedValue({ total: 2 }),
+  };
 
   beforeEach(async () => {
-    const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [AppModule],
+    const moduleFixture = await Test.createTestingModule({
+      controllers: [RoomsController],
+      providers: [{ provide: RoomsService, useValue: roomsService }],
     }).compile();
 
     app = moduleFixture.createNestApplication();
@@ -17,11 +22,15 @@ describe('AppController (e2e)', () => {
 
   afterEach(async () => {
     await app.close();
+    jest.clearAllMocks();
   });
 
-  it('/rooms/total (GET)', () => {
-    return request(app.getHttpServer())
+  it('GET /rooms/total returns the room count', async () => {
+    await request(app.getHttpServer())
       .get('/rooms/total')
-      .expect(200);
+      .expect(200)
+      .expect({ total: 2 });
+
+    expect(roomsService.getInfo).toHaveBeenCalledTimes(1);
   });
 });
